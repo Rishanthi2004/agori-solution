@@ -1,0 +1,163 @@
+.dest-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.dest-card--dubai {
+  background: linear-gradient(
+    135deg,
+    #1e3a5f 0%,
+    #0f2557 35%,
+    #1a4080 65%,
+    #2563eb 100%
+  );
+}
+
+.dest-card--sg {
+  background: linear-gradient(
+    135deg,
+    #0f4c75 0%,
+    #1b6ca8 35%,
+    #118ab2 65%,
+    #06b6d4 100%
+  );
+}
+
+/* Decorative pattern */
+.dest-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 40%);
+}
+
+/* City skyline silhouette */
+.dest-card--dubai::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0,200 L0,140 L40,140 L40,80 L60,80 L60,60 L80,60 L80,40 L100,40 L100,60 L120,60 L120,80 L140,80 L140,140 L180,140 L180,100 L200,100 L200,60 L210,60 L210,20 L220,20 L220,60 L230,60 L230,100 L260,100 L260,80 L280,80 L280,50 L300,50 L300,80 L320,80 L320,100 L360,100 L360,110 L380,110 L380,70 L390,70 L390,50 L400,50 L400,70 L410,70 L410,110 L450,110 L450,130 L480,130 L480,90 L500,90 L500,110 L540,110 L540,140 L600,140 L600,110 L640,110 L640,80 L660,80 L660,60 L680,60 L680,80 L700,80 L700,110 L740,110 L740,130 L780,130 L780,100 L800,100 L800,80 L820,80 L820,100 L840,100 L840,130 L880,130 L880,110 L920,110 L920,90 L940,90 L940,70 L960,70 L960,90 L980,90 L980,110 L1020,110 L1020,140 L1060,140 L1060,120 L1100,120 L1100,140 L1200,140 L1200,200 Z' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") no-repeat bottom center;
+  background-size: cover;
+  opacity: 0.6;
+}
+
+.dest-card--sg::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0,200 L0,150 L80,150 L80,120 L120,120 L120,100 L140,100 L140,80 L160,80 L160,100 L180,100 L180,120 L240,120 L240,150 L300,150 L300,110 L340,110 L340,70 L360,70 L360,50 L380,50 L380,30 L400,30 L400,50 L420,50 L420,70 L440,70 L440,110 L500,110 L500,130 L560,130 L560,110 L600,110 L600,90 L620,90 L620,70 L640,70 L640,90 L660,90 L660,110 L720,110 L720,130 L780,130 L780,110 L820,110 L820,80 L840,80 L840,60 L860,60 L860,80 L880,80 L880,110 L940,110 L940,140 L1000,140 L1000,120 L1040,120 L1040,100 L1060,100 L1060,120 L1100,120 L1100,140 L1200,140 L1200,200 Z' fill='rgba(255,255,255,0.07)'/%3E%3C/svg%3E") no-repeat bottom center;
+  background-size: cover;
+}
+
+.dest-card__overlay {
+  display: none;
+}
+
+.dest-card__content {
+  position: relative;
+  z-index: 2;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dest-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  backdrop-filter: blur(4px);
+  align-self: flex-start;
+}
+
+.dest-card__title {
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+}
+
+.dest-card__desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.65;
+  max-width: 400px;
+}
+
+.dest-card__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dest-card__stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255,255,255,0.9);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dest-card__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dest-card__tag {
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 99px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.85);
+  backdrop-filter: blur(4px);
+}
+
+.dest-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  color: var(--navy);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.dest-card__btn:hover {
+  background: var(--blue-50);
+  gap: 12px;
+}

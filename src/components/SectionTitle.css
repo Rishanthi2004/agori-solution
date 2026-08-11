@@ -1,0 +1,41 @@
+.section-title {
+  margin-bottom: 40px;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.section-title__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  background: var(--blue-50);
+  color: var(--royal-light);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  border: 1px solid var(--blue-100);
+}
+
+.section-title__heading {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.section-title__sub {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 560px;
+}
+
+.section-title--center .section-title__sub {
+  margin: 12px auto 0;
+}

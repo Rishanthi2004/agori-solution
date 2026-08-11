@@ -1,0 +1,134 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline__step {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  gap: 0;
+  align-items: flex-start;
+  min-height: 120px;
+}
+
+/* Left-side card */
+.timeline__step--left .timeline__card {
+  grid-column: 1;
+  text-align: right;
+}
+.timeline__step--left .timeline__connector {
+  grid-column: 2;
+}
+.timeline__step--left .timeline__card ~ * {
+  visibility: hidden;
+}
+
+/* Right-side card */
+.timeline__step--right {
+  grid-template-areas: "empty connector card";
+}
+.timeline__step--right .timeline__connector {
+  grid-area: connector;
+}
+.timeline__step--right .timeline__card {
+  grid-area: card;
+}
+.timeline__step--right .timeline__card {
+  text-align: left;
+}
+
+/* For right steps, we need to hide the left slot */
+.timeline__step--right {
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+}
+
+.timeline__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding-top: 4px;
+}
+
+.timeline__number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline__line {
+  width: 2px;
+  flex: 1;
+  min-height: 60px;
+  background: linear-gradient(to bottom, var(--gray-200), var(--gray-100));
+  margin-top: 4px;
+}
+
+.timeline__card {
+  padding: 4px 20px 32px;
+}
+
+.timeline__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.timeline__desc {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Mobile: stacked */
+@media (max-width: 640px) {
+  .timeline__step,
+  .timeline__step--right {
+    grid-template-columns: 60px 1fr;
+    grid-template-areas: "connector card" !important;
+  }
+
+  .timeline__step--left .timeline__card {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .timeline__step--left .timeline__connector {
+    grid-column: 1;
+  }
+
+  .timeline__step--right .timeline__connector {
+    grid-column: 1;
+    grid-area: connector;
+  }
+  .timeline__step--right .timeline__card {
+    grid-column: 2;
+    grid-area: card;
+  }
+
+  /* Hide the empty first column on mobile for left steps */
+  .timeline__step--left {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+  }
+
+  .timeline__card {
+    padding: 4px 0 28px 16px;
+  }
+}
